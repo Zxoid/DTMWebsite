@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  DTM LAWNS — Mowing · Edging · Cleanup
+  Phone / email / service-area placeholders are marked "REPLACE"
+  in the footer and booking sections.
+  Photos: every .scene block is an art-directed placeholder.
+  To use a real photo, swap a .scene div for:
+     <img src="your-photo.jpg" alt="..." class="scene-img">
+  Logo files (SVG) ship alongside this page in the brand kit.
+  ============================================================
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DTM Lawns — Mowing, Edging &amp; Cleanup</title>
+<meta name="description" content="DTM Lawns — precision mowing, crisp edging, and thorough cleanup for homeowners who like things just so.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='48' fill='%23163020'/><circle cx='50' cy='50' r='48' fill='none' stroke='%23BE9B4E' stroke-width='2.4'/><path d='M50 82C45 66 45 40 50 24C55 40 55 66 50 82Z' fill='%23F3EEE1'/><path d='M50 82C44 66 36 48 30 34C40 50 47 66 51 81Z' fill='%23F3EEE1'/><path d='M50 82C56 66 64 48 70 34C60 50 53 66 49 81Z' fill='%23F3EEE1'/><path d='M34 84H66' stroke='%23D8BE84' stroke-width='2.8' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0B1810;
+  --pine:#0F2316;
+  --forest:#163020;
+  --moss:#234b31;
+  --fern:#3f7448;
+  --sage:#9bae97;
+  --sage-dim:#7d9079;
+  --bone:#F3EEE1;
+  --cream:#EBE4D2;
+  --paper:#FBF8EF;
+  --gold:#BE9B4E;
+  --gold-soft:#D8BE84;
+  --gold-deep:#9a7c38;
+  --text:#1B2C20;
+  --text-mute:#5b6a5d;
+  --line:rgba(27,44,32,.14);
+  --shadow:0 24px 60px -28px rgba(11,24,16,.45);
+  --ease:cubic-bezier(.2,.72,.18,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Jost','Helvetica Neue',sans-serif;
+  background:var(--paper);
+  color:var(--text);
+  line-height:1.6;
+  font-weight:400;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:400;line-height:1.04;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.eyebrow{
+  font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;
+  font-weight:500;color:var(--gold-deep);
+}
+.serif-em{font-style:italic;color:var(--gold-deep)}
+
+/* film grain */
+.grain{
+  position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ---------- NAV ---------- */
+header{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  transition:background .5s var(--ease),box-shadow .5s var(--ease),padding .5s var(--ease);
+  padding:26px 0;
+}
+header.scrolled{
+  background:rgba(243,238,225,.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 1px 0 var(--line);
+  padding:16px 0;
+}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .mark{width:34px;height:34px;flex:none}
+.brand .name{font-family:'Fraunces',serif;font-size:1.55rem;letter-spacing:.04em}
+.brand .name b{font-weight:500}
+.nav-links{display:flex;align-items:center;gap:38px}
+.nav-links a{
+  font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--text);position:relative;font-weight:400;
+}
+.nav-links a::after{
+  content:'';position:absolute;left:0;bottom:-6px;height:1px;width:0;
+  background:var(--gold);transition:width .4s var(--ease);
+}
+.nav-links a:hover::after{width:100%}
+.btn{
+  font-family:'Jost',sans-serif;font-size:.78rem;letter-spacing:.16em;
+  text-transform:uppercase;font-weight:500;cursor:pointer;border:none;
+  display:inline-flex;align-items:center;gap:10px;transition:all .4s var(--ease);
+}
+.btn-primary{
+  background:var(--ink);color:var(--bone);
+  padding:15px 28px;border:1px solid var(--ink);position:relative;overflow:hidden;
+}
+.btn-primary span{position:relative;z-index:2}
+.btn-primary::before{
+  content:'';position:absolute;inset:0;background:var(--gold);
+  transform:translateY(101%);transition:transform .45s var(--ease);z-index:1;
+}
+.btn-primary:hover{color:var(--ink);border-color:var(--gold)}
+.btn-primary:hover::before{transform:translateY(0)}
+.btn-ghost{
+  background:transparent;color:var(--text);padding:15px 28px;
+  border:1px solid var(--line);
+}
+.btn-ghost:hover{border-color:var(--ink);background:var(--ink);color:var(--bone)}
+.nav-cta{padding:12px 24px}
+.burger{display:none;flex-direction:column;gap:6px;background:none;border:none;cursor:pointer;padding:6px}
+.burger span{width:26px;height:1.6px;background:var(--ink);transition:.4s var(--ease)}
+
+/* mobile menu */
+.mobile-menu{
+  position:fixed;inset:0;z-index:45;background:var(--pine);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:8px;
+  opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility .5s;
+}
+.mobile-menu.open{opacity:1;visibility:visible}
+.mobile-menu a{
+  font-family:'Fraunces',serif;font-size:2rem;color:var(--bone);
+  padding:10px;opacity:.85;transition:.3s
+}
+.mobile-menu a:hover{color:var(--gold-soft)}
+.mobile-menu .btn-primary{margin-top:24px;border-color:var(--gold);background:var(--gold);color:var(--ink)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;z-index:0}
+.hero-bg svg{width:100%;height:100%;object-fit:cover}
+.hero-vignette{
+  position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 8%,transparent 38%,rgba(11,24,16,.06) 78%,rgba(11,24,16,.22) 100%);
+}
+.hero .wrap{position:relative;z-index:3;width:100%;padding-top:120px;padding-bottom:90px}
+.hero-content{max-width:760px}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:14px;margin-bottom:26px}
+.hero .eyebrow::before{content:'';width:46px;height:1px;background:var(--gold-deep)}
+.hero h1{
+  font-size:clamp(3rem,7.4vw,6.4rem);color:var(--ink);
+  letter-spacing:-.025em;margin-bottom:10px;
+}
+.hero h1 .line{display:block;overflow:hidden}
+.hero p.lede{
+  font-size:clamp(1.05rem,1.6vw,1.32rem);color:#3a4b3e;max-width:560px;
+  margin:26px 0 38px;font-weight:300;line-height:1.65;
+}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.scroll-cue{
+  position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:3;
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:#4a5b4d;
+}
+.scroll-cue .dot{width:1px;height:46px;background:linear-gradient(var(--gold),transparent)}
+.scroll-cue .dot::after{content:'';position:absolute;width:5px;height:5px;border-radius:50%;background:var(--gold);left:-2px;top:0;animation:fall 2.4s var(--ease) infinite}
+@keyframes fall{0%{top:0;opacity:0}20%{opacity:1}80%{opacity:1}100%{top:42px;opacity:0}}
+.side-est{
+  position:absolute;right:30px;top:50%;z-index:3;transform:rotate(90deg) translateX(50%);
+  transform-origin:right center;font-size:.66rem;letter-spacing:.4em;
+  text-transform:uppercase;color:#4a5b4d;white-space:nowrap;
+}
+
+/* hero entrance */
+@keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+.rise{opacity:0;animation:rise 1.15s var(--ease) forwards;animation-delay:var(--d,0s)}
+@keyframes fadein{to{opacity:1}}
+.fadein{opacity:0;animation:fadein 1.4s ease forwards;animation-delay:var(--d,0s)}
+
+/* ---------- MARQUEE / TRUST ---------- */
+.trust{background:var(--ink);color:var(--sage);overflow:hidden;border-top:1px solid rgba(190,155,78,.18);border-bottom:1px solid rgba(190,155,78,.18)}
+.marquee{display:flex;gap:0;white-space:nowrap;animation:scrollx 34s linear infinite}
+.marquee:hover{animation-play-state:paused}
+.marquee span{
+  font-family:'Fraunces',serif;font-style:italic;font-size:1.15rem;
+  padding:22px 42px;display:inline-flex;align-items:center;gap:42px;color:#c2cebd;
+}
+.marquee span::after{content:'✦';color:var(--gold);font-style:normal;font-size:.7rem}
+@keyframes scrollx{to{transform:translateX(-50%)}}
+
+/* ---------- SECTION SHELL ---------- */
+section{position:relative}
+.sec-pad{padding:clamp(80px,11vw,150px) 0}
+.sec-head{max-width:680px;margin-bottom:62px}
+.sec-head .eyebrow{display:inline-flex;align-items:center;gap:14px;margin-bottom:22px}
+.sec-head .eyebrow::before{content:'';width:40px;height:1px;background:var(--gold-deep)}
+.sec-head h2{font-size:clamp(2.2rem,4.6vw,3.7rem);color:var(--ink);margin-bottom:18px}
+.sec-head p{color:var(--text-mute);font-size:1.08rem;font-weight:300;max-width:560px}
+
+/* reveal */
+[data-reveal]{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+[data-reveal].in{opacity:1;transform:none}
+
+/* ---------- SERVICES ---------- */
+.services{background:var(--bone)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.svc{
+  background:var(--bone);padding:46px 38px;position:relative;
+  transition:background .5s var(--ease),transform .5s var(--ease);overflow:hidden;
+}
+.svc::before{content:'';position:absolute;left:0;top:0;width:100%;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+.svc:hover{background:var(--pine);color:var(--bone);z-index:2}
+.svc:hover::before{transform:scaleX(1)}
+.svc:hover .svc-num{color:rgba(216,190,132,.5)}
+.svc:hover h3{color:var(--bone)}
+.svc:hover p{color:var(--sage)}
+.svc:hover .ico{stroke:var(--gold-soft)}
+.svc-num{font-family:'Fraunces',serif;font-size:.9rem;color:var(--gold-deep);letter-spacing:.1em;transition:.5s}
+.svc .ico{width:42px;height:42px;stroke:var(--moss);stroke-width:1.3;fill:none;margin:18px 0 22px;transition:.5s}
+.svc h3{font-size:1.5rem;color:var(--ink);margin-bottom:12px;transition:.5s}
+.svc p{color:var(--text-mute);font-size:.97rem;font-weight:300;transition:.5s}
+
+/* ---------- STATS ---------- */
+.stats{background:var(--ink);color:var(--bone);position:relative;overflow:hidden}
+.stats::after{content:'';position:absolute;inset:0;background:radial-gradient(80% 140% at 80% 0%,rgba(63,116,72,.28),transparent 60%);pointer-events:none}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;position:relative;z-index:2}
+.stat{text-align:center;border-left:1px solid rgba(190,155,78,.22);padding:0 18px}
+.stat:first-child{border-left:none}
+.stat .num{font-family:'Fraunces',serif;font-size:clamp(2.6rem,5vw,4rem);color:var(--gold-soft);line-height:1}
+.stat .lab{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);margin-top:14px}
+
+/* ---------- WORK / GALLERY ---------- */
+.work{background:var(--paper)}
+.work-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:24px}
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:18px;margin-top:56px}
+.tile{position:relative;overflow:hidden;cursor:pointer;background:var(--forest)}
+.tile.big{grid-column:span 4;aspect-ratio:16/10}
+.tile.sm{grid-column:span 2;aspect-ratio:4/5}
+.tile.med{grid-column:span 3;aspect-ratio:3/2}
+.scene{position:absolute;inset:0;transition:transform 1.1s var(--ease)}
+.scene-img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease)}
+.tile:hover .scene,.tile:hover .scene-img{transform:scale(1.08)}
+.tile .cap{
+  position:absolute;left:0;right:0;bottom:0;z-index:3;padding:26px;
+  background:linear-gradient(transparent,rgba(11,24,16,.78));color:var(--bone);
+  transform:translateY(12px);opacity:.9;transition:.5s var(--ease)
+}
+.tile:hover .cap{transform:none;opacity:1}
+.tile .cap .k{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft)}
+.tile .cap .t{font-family:'Fraunces',serif;font-size:1.3rem;margin-top:4px}
+.tile .corner{position:absolute;top:16px;right:16px;z-index:3;width:26px;height:26px;border-top:1px solid var(--gold-soft);border-right:1px solid var(--gold-soft);opacity:0;transform:translate(-6px,6px);transition:.5s var(--ease)}
+.tile:hover .corner{opacity:1;transform:none}
+
+/* scene paint helpers */
+.s-gold{background:linear-gradient(178deg,#efe2c2 0%,#d7c587 26%,#6f9851 50%,#3c6a3e 70%,#244a2c 100%)}
+.s-mist{background:linear-gradient(178deg,#e7eee4 0%,#c9d7c3 34%,#7c9b78 58%,#3f6044 100%)}
+.s-dusk{background:linear-gradient(178deg,#2b4a32 0%,#1d3526 48%,#101f15 100%)}
+.s-spring{background:linear-gradient(178deg,#dcebca 0%,#a9cb8b 42%,#508248 62%,#2f5a33 100%)}
+.s-grad-overlay{position:absolute;inset:0;background:radial-gradient(120% 80% at 30% 10%,rgba(255,247,222,.35),transparent 55%),radial-gradient(120% 120% at 80% 110%,rgba(11,24,16,.4),transparent 60%)}
+.s-stripes{position:absolute;inset:0;opacity:.5}
+
+/* ---------- BEFORE / AFTER ---------- */
+.compare-sec{background:var(--bone)}
+.ba{position:relative;width:100%;aspect-ratio:21/9;overflow:hidden;border:1px solid var(--line);user-select:none;touch-action:none;box-shadow:var(--shadow)}
+.ba .layer{position:absolute;inset:0}
+.ba .after{clip-path:inset(0 0 0 50%);}
+.ba .lbl{position:absolute;bottom:20px;z-index:4;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;background:rgba(11,24,16,.7);color:var(--bone);padding:8px 16px;backdrop-filter:blur(4px)}
+.ba .lbl.l{left:20px}
+.ba .lbl.r{right:20px}
+.ba .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:var(--bone);z-index:5;transform:translateX(-1px)}
+.ba .grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--bone);box-shadow:0 6px 20px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;cursor:ew-resize;z-index:6}
+.ba .grip svg{width:24px;height:24px;stroke:var(--ink);stroke-width:1.5;fill:none}
+
+/* ---------- PROCESS ---------- */
+.process{background:var(--pine);color:var(--bone);overflow:hidden}
+.process .sec-head h2{color:var(--bone)}
+.process .sec-head p{color:var(--sage)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px}
+.step{padding:36px 30px 36px 0;border-top:1px solid rgba(190,155,78,.25);position:relative}
+.step .n{font-family:'Fraunces',serif;font-size:3.4rem;color:var(--moss);line-height:1;transition:.5s}
+.step:hover .n{color:var(--gold-soft)}
+.step h3{font-size:1.45rem;margin:14px 0 10px;color:var(--bone)}
+.step p{color:var(--sage);font-size:.95rem;font-weight:300}
+.step .tick{position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+
+/* ---------- ABOUT / QUOTE ---------- */
+.about{background:var(--bone)}
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:70px;align-items:center}
+.about-vis{position:relative;aspect-ratio:4/5;overflow:hidden;box-shadow:var(--shadow)}
+.about-vis .badge{position:absolute;bottom:26px;left:26px;background:rgba(243,238,225,.92);padding:20px 26px;backdrop-filter:blur(6px)}
+.about-vis .badge .b1{font-family:'Fraunces',serif;font-size:1.6rem;color:var(--ink)}
+.about-vis .badge .b2{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);margin-top:4px}
+.about-txt h2{font-size:clamp(2rem,4vw,3.2rem);color:var(--ink);margin:18px 0 22px}
+.about-txt p{color:var(--text-mute);font-weight:300;margin-bottom:18px;font-size:1.05rem}
+.pull{font-family:'Fraunces',serif;font-style:italic;font-size:1.5rem;color:var(--moss);border-left:2px solid var(--gold);padding-left:22px;margin:28px 0;line-height:1.4}
+.sign{font-family:'Fraunces',serif;font-style:italic;font-size:1.4rem;color:var(--ink);margin-top:8px}
+
+/* ---------- TESTIMONIALS ---------- */
+.quotes{background:var(--paper)}
+.q-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:54px}
+.qcard{background:var(--bone);padding:42px 36px;border:1px solid var(--line);position:relative;transition:.5s var(--ease)}
+.qcard:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.qcard .stars{color:var(--gold);letter-spacing:4px;font-size:.85rem;margin-bottom:20px}
+.qcard p{font-family:'Fraunces',serif;font-size:1.22rem;color:var(--text);line-height:1.5;font-style:italic;margin-bottom:24px}
+.qcard .who{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--text-mute)}
+.qcard .who b{color:var(--gold-deep);font-weight:500}
+
+/* ---------- BOOKING ---------- */
+.book{background:var(--ink);color:var(--bone);position:relative;overflow:hidden}
+.book::before{content:'';position:absolute;top:-30%;right:-10%;width:60%;height:120%;background:radial-gradient(circle,rgba(63,116,72,.3),transparent 65%);pointer-events:none}
+.book-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;position:relative;z-index:2}
+.book-info .eyebrow{display:inline-flex;align-items:center;gap:14px;margin-bottom:22px}
+.book-info .eyebrow::before{content:'';width:40px;height:1px;background:var(--gold)}
+.book-info h2{font-size:clamp(2.2rem,4.4vw,3.4rem);color:var(--bone);margin-bottom:20px}
+.book-info>p{color:var(--sage);font-weight:300;margin-bottom:34px;max-width:420px}
+.expect{list-style:none;display:flex;flex-direction:column;gap:18px;margin-bottom:36px}
+.expect li{display:flex;gap:14px;align-items:flex-start;color:#cdd8c8;font-size:.98rem;font-weight:300}
+.expect li svg{width:20px;height:20px;stroke:var(--gold-soft);stroke-width:1.5;fill:none;flex:none;margin-top:3px}
+.contact-line{border-top:1px solid rgba(190,155,78,.22);padding-top:26px;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+.contact-line a{color:var(--bone);transition:.3s}
+.contact-line a:hover{color:var(--gold-soft)}
+.contact-line .k{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep)}
+
+.form-card{background:rgba(243,238,225,.04);border:1px solid rgba(190,155,78,.22);padding:42px;position:relative}
+.field{margin-bottom:22px}
+.field label{display:block;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--sage);margin-bottom:9px}
+.field input,.field select,.field textarea{
+  width:100%;background:transparent;border:none;border-bottom:1px solid rgba(155,174,151,.32);
+  color:var(--bone);font-family:'Jost',sans-serif;font-size:1rem;padding:10px 0;transition:border-color .4s var(--ease);
+}
+.field input::placeholder,.field textarea::placeholder{color:rgba(155,174,151,.45)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--gold)}
+.field select{appearance:none;cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23BE9B4E' fill='none' stroke-width='1.5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 2px center}
+.field select option{background:var(--pine);color:var(--bone)}
+.field textarea{resize:vertical;min-height:70px}
+.field input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.7) sepia(1) saturate(2) hue-rotate(5deg);cursor:pointer}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.form-card .btn-primary{width:100%;justify-content:center;margin-top:8px;background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.form-card .btn-primary::before{background:var(--bone)}
+.form-card .btn-primary:hover{color:var(--ink);border-color:var(--bone)}
+.form-note{font-size:.78rem;color:var(--sage-dim);margin-top:16px;text-align:center;font-weight:300}
+.err{border-bottom-color:#c66 !important}
+
+.success{display:none;text-align:center;padding:40px 20px;animation:rise .8s var(--ease)}
+.success.show{display:block}
+.success .ring{width:84px;height:84px;border-radius:50%;border:1.5px solid var(--gold);margin:0 auto 24px;display:flex;align-items:center;justify-content:center}
+.success .ring svg{width:38px;height:38px;stroke:var(--gold-soft);stroke-width:1.5;fill:none}
+.success .ring svg path{stroke-dasharray:40;stroke-dashoffset:40;animation:draw 1s var(--ease) .3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.success h3{font-size:2rem;color:var(--bone);margin-bottom:12px}
+.success p{color:var(--sage);font-weight:300;max-width:340px;margin:0 auto}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--pine);color:var(--sage);padding:80px 0 36px;border-top:1px solid rgba(190,155,78,.18)}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px}
+.foot-brand .name{font-family:'Fraunces',serif;font-size:1.9rem;color:var(--bone);letter-spacing:.04em;margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.foot-brand .name .mark{width:32px;height:32px}
+.foot-brand p{font-weight:300;max-width:280px;font-size:.96rem}
+.foot-col h4{font-family:'Jost',sans-serif;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:20px;font-weight:500}
+.foot-col a,.foot-col p{display:block;color:var(--sage);font-weight:300;font-size:.95rem;margin-bottom:11px;transition:.3s}
+.foot-col a:hover{color:var(--gold-soft)}
+.socials{display:flex;gap:14px;margin-top:6px}
+.socials a{width:38px;height:38px;border:1px solid rgba(155,174,151,.3);display:flex;align-items:center;justify-content:center;transition:.4s var(--ease)}
+.socials a:hover{background:var(--gold);border-color:var(--gold)}
+.socials a:hover svg{stroke:var(--ink)}
+.socials svg{width:17px;height:17px;stroke:var(--sage);stroke-width:1.4;fill:none}
+.foot-bot{border-top:1px solid rgba(190,155,78,.16);padding-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-size:.82rem;color:var(--sage-dim)}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:980px){
+  .nav-links{display:none}
+  .nav-cta{display:none}
+  .burger{display:flex}
+  .svc-grid{grid-template-columns:repeat(2,1fr)}
+  .stat-grid{grid-template-columns:repeat(2,1fr);gap:48px 20px}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .tile.big,.tile.med{grid-column:span 2}
+  .tile.sm{grid-column:span 1}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr;gap:44px}
+  .book-grid{grid-template-columns:1fr;gap:48px}
+  .q-grid{grid-template-columns:1fr}
+  .foot-grid{grid-template-columns:1fr 1fr;gap:36px}
+  .side-est{display:none}
+}
+@media(max-width:560px){
+  .wrap{padding:0 22px}
+  .svc-grid{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr;gap:0}
+  .form-card{padding:30px 22px}
+  .foot-grid{grid-template-columns:1fr}
+  .hero .wrap{padding-top:140px}
+  .ba{aspect-ratio:4/3}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  [data-reveal]{opacity:1;transform:none}
+  .rise,.fadein{opacity:1}
+}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<!-- NAV -->
+<header id="header">
+  <div class="wrap nav">
+    <a href="#top" class="brand" aria-label="DTM Lawns home">
+      <svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+        <circle cx="50" cy="50" r="48" fill="#163020"/>
+        <circle cx="50" cy="50" r="48" fill="none" stroke="#BE9B4E" stroke-width="1.6"/>
+        <path d="M50 82C45 66 45 40 50 24C55 40 55 66 50 82Z" fill="#F3EEE1"/>
+        <path d="M50 82C44 66 36 48 30 34C40 50 47 66 51 81Z" fill="#F3EEE1"/>
+        <path d="M50 82C56 66 64 48 70 34C60 50 53 66 49 81Z" fill="#F3EEE1"/>
+        <path d="M34 84H66" stroke="#D8BE84" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span class="name">DTM<b> Lawns</b></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#work">Our Work</a>
+      <a href="#process">Process</a>
+      <a href="#about">About</a>
+      <a href="#book">Contact</a>
+    </nav>
+    <button class="btn btn-primary nav-cta" onclick="goBook()"><span>Book a Visit</span></button>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#services" data-mclose>Services</a>
+  <a href="#work" data-mclose>Our Work</a>
+  <a href="#process" data-mclose>Process</a>
+  <a href="#about" data-mclose>About</a>
+  <a href="#book" data-mclose>Contact</a>
+  <button class="btn btn-primary" data-mclose onclick="goBook()"><span>Book a Visit</span></button>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <!-- Swap this whole .hero-bg for a real photo if desired -->
+  <div class="hero-bg fadein" style="--d:.05s" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f6efda"/>
+          <stop offset="0.45" stop-color="#f0e6c6"/>
+          <stop offset="0.72" stop-color="#e3dcaf"/>
+          <stop offset="1" stop-color="#cfd39c"/>
+        </linearGradient>
+        <radialGradient id="sun" cx="0.78" cy="0.26" r="0.5">
+          <stop offset="0" stop-color="#fff7e0" stop-opacity="0.95"/>
+          <stop offset="0.4" stop-color="#fbe9b8" stop-opacity="0.5"/>
+          <stop offset="1" stop-color="#fbe9b8" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="lawnLight" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#fff7df" stop-opacity="0.4"/>
+          <stop offset="0.5" stop-color="#fff7df" stop-opacity="0"/>
+          <stop offset="1" stop-color="#0b1810" stop-opacity="0.35"/>
+        </linearGradient>
+        <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+      </defs>
+      <rect width="1440" height="560" fill="url(#sky)"/>
+      <rect width="1440" height="900" fill="url(#sun)"/>
+      <!-- distant tree line -->
+      <path d="M0 540 Q120 500 240 528 T520 516 T820 530 T1120 512 T1440 532 V560 H0 Z" fill="#7e9266" opacity="0.55" filter="url(#soft)"/>
+      <path d="M0 552 Q180 522 360 544 T760 540 T1180 540 T1440 548 V565 H0 Z" fill="#557049" opacity="0.7"/>
+      <!-- feature tree -->
+      <g opacity="0.92">
+        <rect x="232" y="470" width="6" height="78" fill="#2b3d25"/>
+        <ellipse cx="235" cy="452" rx="58" ry="50" fill="#274a2c"/>
+        <ellipse cx="210" cy="468" rx="40" ry="34" fill="#2f5634"/>
+        <ellipse cx="262" cy="466" rx="44" ry="36" fill="#23401f"/>
+      </g>
+      <!-- striped lawn (perspective fan) -->
+      <g>
+        <polygon points="669,545 679.2,545 -96,900 -300,900" fill="#2c5535"/>
+        <polygon points="679.2,545 689.4,545 108,900 -96,900" fill="#356b3f"/>
+        <polygon points="689.4,545 699.6,545 312,900 108,900" fill="#2c5535"/>
+        <polygon points="699.6,545 709.8,545 516,900 312,900" fill="#356b3f"/>
+        <polygon points="709.8,545 720,545 720,900 516,900" fill="#2c5535"/>
+        <polygon points="720,545 730.2,545 924,900 720,900" fill="#356b3f"/>
+        <polygon points="730.2,545 740.4,545 1128,900 924,900" fill="#2c5535"/>
+        <polygon points="740.4,545 750.6,545 1332,900 1128,900" fill="#356b3f"/>
+        <polygon points="750.6,545 760.8,545 1536,900 1332,900" fill="#2c5535"/>
+        <polygon points="760.8,545 771,545 1740,900 1536,900" fill="#356b3f"/>
+      </g>
+      <rect y="545" width="1440" height="355" fill="url(#lawnLight)"/>
+      <!-- foreground hedges -->
+      <ellipse cx="120" cy="870" rx="150" ry="60" fill="#1c3a24"/>
+      <ellipse cx="1330" cy="880" rx="180" ry="66" fill="#18331f"/>
+    </svg>
+  </div>
+  <div class="hero-vignette"></div>
+  <span class="side-est fadein" style="--d:1.1s">Est. MMXXV · DTM Lawns</span>
+
+  <div class="wrap">
+    <div class="hero-content">
+      <span class="eyebrow rise" style="--d:.2s">Mowing · Edging · Cleanup</span>
+      <h1>
+        <span class="line"><span class="rise" style="--d:.34s;display:inline-block">The quiet luxury</span></span>
+        <span class="line"><span class="rise" style="--d:.46s;display:inline-block">of a <span class="serif-em">flawless</span> lawn.</span></span>
+      </h1>
+      <p class="lede rise" style="--d:.66s">Precision mowing, crisp edging, and thorough cleanup — handled
+        meticulously and on schedule, so your lawn always looks its sharpest.</p>
+      <div class="hero-cta rise" style="--d:.82s">
+        <button class="btn btn-primary" onclick="goBook()"><span>Request a Consultation</span></button>
+        <a href="#work" class="btn btn-ghost">View Our Work</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cue fadein" style="--d:1.4s">
+    <span>Scroll</span>
+    <span class="dot"></span>
+  </div>
+</section>
+
+<!-- TRUST MARQUEE -->
+<div class="trust" aria-hidden="true">
+  <div class="marquee" id="marquee">
+    <span>Fully Insured</span><span>Five-Star Rated</span><span>Locally Owned</span><span>Eco-Conscious Care</span><span>White-Glove Service</span><span>Satisfaction Guaranteed</span>
+    <span>Fully Insured</span><span>Five-Star Rated</span><span>Locally Owned</span><span>Eco-Conscious Care</span><span>White-Glove Service</span><span>Satisfaction Guaranteed</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services sec-pad" id="services">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">What We Tend To</span>
+      <h2>Three things, done impeccably.</h2>
+      <p>No upsells, no bloat. Just precise mowing, clean edges, and a tidy yard — every single visit.</p>
+    </div>
+    <div class="svc-grid">
+      <article class="svc" data-reveal style="--d:0s">
+        <span class="svc-num">01</span>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M3 17h18M3 13h18M3 9h18M5 6l2 11M11 6l1 11M17 6l-1 11"/></svg>
+        <h3>Precision Mowing</h3>
+        <p>Crisp, even cuts kept at the right height for your grass — finished with clean cross-stripes that make the whole lawn read as manicured.</p>
+      </article>
+      <article class="svc" data-reveal style="--d:.08s">
+        <span class="svc-num">02</span>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M4 20L20 4M14 4h6v6M9 20H4v-5"/></svg>
+        <h3>Crisp Edging</h3>
+        <p>Sharp, hand-finished lines along walkways, driveways, and beds. The small detail that quietly makes a yard look expensive.</p>
+      </article>
+      <article class="svc" data-reveal style="--d:.16s">
+        <span class="svc-num">03</span>
+        <svg class="ico" viewBox="0 0 24 24"><path d="M5 21c8 0 13-5 13-13 0-1 0-2-.2-3C9 5 4 10 4 18c0 1 .3 2 1 3z"/><path d="M4 20c4-5 8-8 13-9"/></svg>
+        <h3>Yard Cleanup</h3>
+        <p>Leaves, clippings, and debris cleared and hauled away — so you walk out to a lawn that looks freshly cared for, not just cut.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats sec-pad">
+  <div class="wrap">
+    <div class="stat-grid">
+      <div class="stat" data-reveal style="--d:0s">
+        <div class="num" data-target="12" data-suffix="+">0</div>
+        <div class="lab">Years tending fine lawns</div>
+      </div>
+      <div class="stat" data-reveal style="--d:.1s">
+        <div class="num" data-target="480" data-suffix="+">0</div>
+        <div class="lab">Properties maintained</div>
+      </div>
+      <div class="stat" data-reveal style="--d:.2s">
+        <div class="num" data-target="4.9" data-decimals="1">0</div>
+        <div class="lab">Average client rating</div>
+      </div>
+      <div class="stat" data-reveal style="--d:.3s">
+        <div class="num" data-target="100" data-suffix="%">0</div>
+        <div class="lab">Insured &amp; guaranteed</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK / GALLERY -->
+<section class="work sec-pad" id="work">
+  <div class="wrap">
+    <div class="work-head" data-reveal>
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="eyebrow">Selected Work</span>
+        <h2>Grounds we're proud of.</h2>
+      </div>
+      <p style="color:var(--text-mute);font-weight:300;max-width:320px">A glimpse of lawns and grounds across the region — each one cared for as if it were our own.</p>
+    </div>
+
+    <!-- Replace any .scene block below with <img class="scene-img" src="..." alt="..."> -->
+    <div class="gal">
+      <div class="tile big" data-reveal>
+        <div class="scene s-gold">
+          <div class="s-grad-overlay"></div>
+          <svg class="s-stripes" viewBox="0 0 800 500" preserveAspectRatio="none"><g opacity=".4">
+            <polygon points="395,300 405,300 250,500 100,500" fill="#234a2c"/>
+            <polygon points="415,300 425,300 560,500 410,500" fill="#234a2c"/>
+            <polygon points="375,300 385,300 -40,500 -190,500" fill="#1c3a24"/>
+          </g></svg>
+        </div>
+        <span class="corner"></span>
+        <div class="cap"><div class="k">Recurring Mow</div><div class="t">Striped Front Lawn · Brookside</div></div>
+      </div>
+      <div class="tile sm" data-reveal style="--d:.08s">
+        <div class="scene s-dusk">
+          <div class="s-grad-overlay"></div>
+          <svg class="s-stripes" viewBox="0 0 300 400" preserveAspectRatio="none"><g stroke="#cfe0c0" stroke-width="4" fill="none" opacity=".45"><path d="M-30 250L330 190"/><path d="M-30 285L330 225"/></g><path d="M-30 268L330 208" stroke="#D8BE84" stroke-width="2.5" opacity=".7"/></svg>
+        </div>
+        <span class="corner"></span>
+        <div class="cap"><div class="k">Crisp Edges</div><div class="t">Driveway Lines · Lincoln Village</div></div>
+      </div>
+      <div class="tile sm" data-reveal style="--d:.16s">
+        <div class="scene s-spring">
+          <div class="s-grad-overlay"></div>
+          <svg class="s-stripes" viewBox="0 0 300 400"><path d="M150 400 Q120 250 150 150 Q180 250 150 400" fill="#3a6b3e" opacity=".5"/><path d="M30 400 Q150 320 270 400 Z" fill="#2f5a33" opacity=".6"/></svg>
+        </div>
+        <span class="corner"></span>
+        <div class="cap"><div class="k">Edging</div><div class="t">Bed &amp; Border Lines · Morada</div></div>
+      </div>
+      <div class="tile med" data-reveal style="--d:.08s">
+        <div class="scene s-mist">
+          <div class="s-grad-overlay"></div>
+          <svg class="s-stripes" viewBox="0 0 500 330"><g fill="#3f6044" opacity=".5"><rect x="0" y="300" width="500" height="30"/><ellipse cx="120" cy="250" rx="80" ry="20"/><ellipse cx="370" cy="240" rx="90" ry="22"/></g></svg>
+        </div>
+        <span class="corner"></span>
+        <div class="cap"><div class="k">Full Service</div><div class="t">Mow · Edge · Cleanup · Spanos Park</div></div>
+      </div>
+      <div class="tile med" data-reveal style="--d:.16s">
+        <div class="scene s-gold">
+          <div class="s-grad-overlay"></div>
+          <svg class="s-stripes" viewBox="0 0 500 330" preserveAspectRatio="none"><g opacity=".4"><polygon points="245,180 255,180 360,330 250,330" fill="#234a2c"/><polygon points="225,180 235,180 130,330 240,330" fill="#1c3a24"/></g></svg>
+        </div>
+        <span class="corner"></span>
+        <div class="cap"><div class="k">Yard Cleanup</div><div class="t">Fall Clear-Out · Lodi</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section class="compare-sec sec-pad">
+  <div class="wrap">
+    <div class="sec-head" data-reveal style="margin:0 auto 50px;text-align:center">
+      <span class="eyebrow" style="justify-content:center">The Difference</span>
+      <h2>Drag to see the transformation.</h2>
+    </div>
+    <div class="ba" id="ba" data-reveal>
+      <!-- BEFORE -->
+      <div class="layer" aria-hidden="true">
+        <svg viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+          <defs><linearGradient id="bSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe0c6"/><stop offset="1" stop-color="#c3bf94"/></linearGradient></defs>
+          <rect width="1400" height="320" fill="url(#bSky)"/>
+          <rect y="300" width="1400" height="300" fill="#8a9152"/>
+          <g fill="#6f7440" opacity=".8"><ellipse cx="200" cy="430" rx="90" ry="30"/><ellipse cx="600" cy="500" rx="120" ry="40"/><ellipse cx="1100" cy="450" rx="100" ry="34"/><ellipse cx="900" cy="540" rx="80" ry="26"/></g>
+          <g fill="#b5a85a" opacity=".7"><ellipse cx="400" cy="470" rx="60" ry="20"/><ellipse cx="1250" cy="520" rx="70" ry="22"/></g>
+          <g stroke="#a89d4e" stroke-width="3" opacity=".6"><path d="M100 560 q40-30 20-70"/><path d="M1300 540 q-30-40 10-80"/></g>
+        </svg>
+      </div>
+      <!-- AFTER -->
+      <div class="layer after" id="baAfter" aria-hidden="true">
+        <svg viewBox="0 0 1400 600" preserveAspectRatio="xMidYMid slice" width="100%" height="100%">
+          <defs><linearGradient id="aSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4eccf"/><stop offset="1" stop-color="#d8d49a"/></linearGradient>
+            <linearGradient id="aLight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff7df" stop-opacity=".3"/><stop offset="1" stop-color="#0b1810" stop-opacity=".3"/></linearGradient></defs>
+          <rect width="1400" height="320" fill="url(#aSky)"/>
+          <g>
+            <polygon points="690,300 710,300 350,600 100,600" fill="#2c5535"/>
+            <polygon points="710,300 730,300 650,600 350,600" fill="#356b3f"/>
+            <polygon points="730,300 750,300 950,600 650,600" fill="#2c5535"/>
+            <polygon points="750,300 770,300 1250,600 950,600" fill="#356b3f"/>
+            <polygon points="670,300 690,300 -150,600 -400,600" fill="#356b3f"/>
+            <polygon points="770,300 790,300 1500,600 1250,600" fill="#2c5535"/>
+          </g>
+          <rect y="300" width="1400" height="300" fill="url(#aLight)"/>
+          <ellipse cx="150" cy="585" rx="120" ry="34" fill="#1c3a24"/>
+        </svg>
+      </div>
+      <span class="lbl l">Before</span>
+      <span class="lbl r">After</span>
+      <div class="handle" id="baHandle">
+        <div class="grip" id="baGrip"><svg viewBox="0 0 24 24"><path d="M9 6L3 12l6 6M15 6l6 6-6 6"/></svg></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process sec-pad" id="process">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">The DTM Standard</span>
+      <h2>How a flawless lawn happens.</h2>
+      <p>No surprises, no chasing us down. A calm, considered process from the first handshake onward.</p>
+    </div>
+    <div class="steps">
+      <div class="step" data-reveal style="--d:0s"><span class="tick"></span><div class="n">01</div><h3>Consultation &amp; Survey</h3><p>We walk your grounds, assess soil and turf, and listen to exactly what you want.</p></div>
+      <div class="step" data-reveal style="--d:.1s"><span class="tick"></span><div class="n">02</div><h3>Bespoke Program</h3><p>A tailored care plan and transparent quote — built around your property, not a template.</p></div>
+      <div class="step" data-reveal style="--d:.2s"><span class="tick"></span><div class="n">03</div><h3>Meticulous Care</h3><p>A consistent crew arrives on schedule and treats every visit like a final inspection.</p></div>
+      <div class="step" data-reveal style="--d:.3s"><span class="tick"></span><div class="n">04</div><h3>Lasting Results</h3><p>Seasonal adjustments keep your lawn immaculate, year after year, effortlessly.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about sec-pad" id="about">
+  <div class="wrap about-grid">
+    <div class="about-vis" data-reveal>
+      <!-- Swap .scene for a real photo of your team / best work -->
+      <div class="scene s-gold" style="position:absolute;inset:0">
+        <div class="s-grad-overlay"></div>
+        <svg class="s-stripes" viewBox="0 0 400 500" preserveAspectRatio="none" style="opacity:.4"><g><polygon points="195,290 205,290 280,500 200,500" fill="#234a2c"/><polygon points="185,290 195,290 120,500 200,500" fill="#1c3a24"/><polygon points="205,290 215,290 380,500 280,500" fill="#1c3a24"/></g></svg>
+      </div>
+      <div class="badge"><div class="b1">Owner-led</div><div class="b2">On every property</div></div>
+    </div>
+    <div class="about-txt" data-reveal style="--d:.12s">
+      <span class="eyebrow">Our Promise</span>
+      <h2>A small team with an exacting eye.</h2>
+      <p>DTM Lawns started with a simple belief: a great lawn is quiet luxury — something you feel the moment you pull into the drive. We keep our list of clients intentionally small, so every yard gets the attention it deserves.</p>
+      <div class="pull">"We don't have hundreds of accounts. We have a handful of lawns we're genuinely proud of."</div>
+      <p>From clean mow lines to crisp, hand-cut edges and a spotless finish, we sweat the details most people never notice — because those are the details that make a lawn look truly cared for.</p>
+      <div class="sign">— The DTM Lawns Team</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="quotes sec-pad">
+  <div class="wrap">
+    <div class="sec-head" data-reveal style="margin:0 auto 0;text-align:center">
+      <span class="eyebrow" style="justify-content:center">Kind Words</span>
+      <h2>Trusted by particular people.</h2>
+    </div>
+    <div class="q-grid">
+      <div class="qcard" data-reveal style="--d:0s">
+        <div class="stars">★★★★★</div>
+        <p>Our lawn has never looked like this. Neighbours actually slow down to look. Worth every penny.</p>
+        <div class="who"><b>A. Whitfield</b> · Brookside</div>
+      </div>
+      <div class="qcard" data-reveal style="--d:.1s">
+        <div class="stars">★★★★★</div>
+        <p>Discreet, punctual, and genuinely artful with the striping. They treat our grounds like their own.</p>
+        <div class="who"><b>M. &amp; J. Calder</b> · Lincoln Village</div>
+      </div>
+      <div class="qcard" data-reveal style="--d:.2s">
+        <div class="stars">★★★★★</div>
+        <p>We never think about the lawn anymore — it's simply always perfect. That's exactly what we wanted.</p>
+        <div class="who"><b>R. Devereux</b> · Morada</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="book sec-pad" id="book">
+  <div class="wrap book-grid">
+    <div class="book-info" data-reveal>
+      <span class="eyebrow">Book a Visit</span>
+      <h2>Request your complimentary consultation.</h2>
+      <p>Tell us a little about your property and we'll be in touch within one business day to schedule a walk-through.</p>
+      <ul class="expect">
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>A no-pressure, complimentary site visit</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>A transparent quote tailored to your lawn</li>
+        <li><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>Flexible scheduling that works around you</li>
+      </ul>
+      <div class="contact-line">
+        <div><span class="k">Call</span> <a href="tel:+15550142200">(555) 014-2200</a> <!-- REPLACE phone --></div>
+        <div><span class="k">Email</span> <a href="mailto:hello@dtmlawns.com">hello@dtmlawns.com</a> <!-- REPLACE email --></div>
+        <div><span class="k">Area</span> Serving Stockton &amp; the greater Central Valley <!-- REPLACE service area --></div>
+      </div>
+    </div>
+
+    <div class="form-card" data-reveal style="--d:.12s">
+      <div id="formInner">
+        <div class="f-row">
+          <div class="field"><label for="fname">Full Name</label><input id="fname" type="text" placeholder="Jane Doe" required></div>
+          <div class="field"><label for="fphone">Phone</label><input id="fphone" type="tel" placeholder="(555) 000-0000"></div>
+        </div>
+        <div class="field"><label for="femail">Email</label><input id="femail" type="email" placeholder="jane@email.com" required></div>
+        <div class="field"><label for="faddr">Property Address / City</label><input id="faddr" type="text" placeholder="Optional"></div>
+        <div class="f-row">
+          <div class="field"><label for="fsize">Approx. Lawn Size</label>
+            <select id="fsize">
+              <option value="">Select…</option>
+              <option>Under ¼ acre</option>
+              <option>¼ – ½ acre</option>
+              <option>½ – 1 acre</option>
+              <option>1+ acre / Estate</option>
+              <option>Not sure</option>
+            </select>
+          </div>
+          <div class="field"><label for="fdate">Preferred Start</label><input id="fdate" type="date"></div>
+        </div>
+        <div class="field"><label for="fserv">I'm Interested In</label>
+          <select id="fserv">
+            <option value="">Select…</option>
+            <option>Recurring mowing</option>
+            <option>Mowing + edging</option>
+            <option>One-time yard cleanup</option>
+            <option>Full service (mow, edge, cleanup)</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="fmsg">Anything else?</label><textarea id="fmsg" placeholder="Tell us about your lawn…"></textarea></div>
+        <button class="btn btn-primary" id="submitBtn" onclick="submitForm()"><span>Request My Consultation</span></button>
+        <p class="form-note">We reply within one business day. No spam, ever.</p>
+      </div>
+
+      <div class="success" id="success">
+        <div class="ring"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div>
+        <h3>Thank you.</h3>
+        <p>Your request is in — we'll reach out within one business day to arrange your complimentary consultation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="name">
+          <svg class="mark" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+            <circle cx="50" cy="50" r="48" fill="#163020"/>
+            <circle cx="50" cy="50" r="48" fill="none" stroke="#BE9B4E" stroke-width="1.6"/>
+            <path d="M50 82C45 66 45 40 50 24C55 40 55 66 50 82Z" fill="#F3EEE1"/>
+            <path d="M50 82C44 66 36 48 30 34C40 50 47 66 51 81Z" fill="#F3EEE1"/>
+            <path d="M50 82C56 66 64 48 70 34C60 50 53 66 49 81Z" fill="#F3EEE1"/>
+            <path d="M34 84H66" stroke="#D8BE84" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          DTM<b style="font-weight:500"> Lawns</b>
+        </div>
+        <p>Precision mowing, crisp edging, and thorough cleanup for homeowners who like things just so.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#services">Services</a>
+        <a href="#work">Our Work</a>
+        <a href="#process">Process</a>
+        <a href="#about">About</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="tel:+15550142200">(555) 014-2200</a>
+        <a href="mailto:hello@dtmlawns.com">hello@dtmlawns.com</a>
+        <p>Mon–Sat · 7am–6pm</p>
+      </div>
+      <div class="foot-col">
+        <h4>Follow</h4>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="#9bae97"/></svg></a>
+          <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M15 3h-3a4 4 0 00-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+          <a href="#" aria-label="Email"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <span>© <span id="yr"></span> DTM Lawns. All rights reserved.</span>
+      <span>Crafted with care · Quiet luxury for your grounds.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* year */
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  /* nav scroll state */
+  var header = document.getElementById('header');
+  function onScroll(){ header.classList.toggle('scrolled', window.scrollY > 40); }
+  onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
+
+  /* mobile menu */
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){
+    menu.classList.toggle('open');
+    document.body.style.overflow = menu.classList.contains('open') ? 'hidden' : '';
+  });
+  document.querySelectorAll('[data-mclose]').forEach(function(a){
+    a.addEventListener('click', function(){ menu.classList.remove('open'); document.body.style.overflow=''; });
+  });
+
+  /* smooth scroll helper for CTA */
+  window.goBook = function(){
+    var t = document.getElementById('book');
+    if(t) t.scrollIntoView({behavior: reduce ? 'auto':'smooth'});
+  };
+
+  /* reveal on scroll */
+  var revs = document.querySelectorAll('[data-reveal]');
+  if('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.16, rootMargin:'0px 0px -8% 0px'});
+    revs.forEach(function(el){ io.observe(el); });
+  } else { revs.forEach(function(el){ el.classList.add('in'); }); }
+
+  /* count-up stats */
+  var nums = document.querySelectorAll('.num[data-target]');
+  function countUp(el){
+    var target = parseFloat(el.getAttribute('data-target'));
+    var dec = parseInt(el.getAttribute('data-decimals')||'0',10);
+    var suf = el.getAttribute('data-suffix')||'';
+    var dur = 1600, start = null;
+    function step(ts){
+      if(!start) start = ts;
+      var p = Math.min((ts-start)/dur,1);
+      var eased = 1-Math.pow(1-p,3);
+      el.textContent = (target*eased).toFixed(dec) + suf;
+      if(p<1) requestAnimationFrame(step); else el.textContent = target.toFixed(dec)+suf;
+    }
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window && !reduce){
+    var nio = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ countUp(e.target); nio.unobserve(e.target); } });
+    }, {threshold:.6});
+    nums.forEach(function(n){ nio.observe(n); });
+  } else {
+    nums.forEach(function(n){ n.textContent = parseFloat(n.getAttribute('data-target')).toFixed(parseInt(n.getAttribute('data-decimals')||'0',10)) + (n.getAttribute('data-suffix')||''); });
+  }
+
+  /* before / after slider */
+  var ba = document.getElementById('ba');
+  var after = document.getElementById('baAfter');
+  var handle = document.getElementById('baHandle');
+  var dragging = false;
+  function setPos(clientX){
+    var r = ba.getBoundingClientRect();
+    var x = Math.max(0, Math.min(clientX - r.left, r.width));
+    var pct = (x / r.width) * 100;
+    after.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+    handle.style.left = pct + '%';
+  }
+  function startDrag(e){ dragging = true; ba.style.cursor='ew-resize'; var x = e.touches?e.touches[0].clientX:e.clientX; setPos(x); }
+  function moveDrag(e){ if(!dragging) return; var x = e.touches?e.touches[0].clientX:e.clientX; setPos(x); }
+  function endDrag(){ dragging=false; ba.style.cursor=''; }
+  if(ba){
+    handle.addEventListener('mousedown', startDrag);
+    ba.addEventListener('mousedown', startDrag);
+    window.addEventListener('mousemove', moveDrag);
+    window.addEventListener('mouseup', endDrag);
+    handle.addEventListener('touchstart', startDrag, {passive:true});
+    ba.addEventListener('touchstart', startDrag, {passive:true});
+    window.addEventListener('touchmove', moveDrag, {passive:true});
+    window.addEventListener('touchend', endDrag);
+  }
+
+  /* subtle hero parallax */
+  if(!reduce){
+    var heroBg = document.querySelector('.hero-bg svg');
+    window.addEventListener('scroll', function(){
+      var y = window.scrollY;
+      if(heroBg && y < window.innerHeight) heroBg.style.transform = 'translateY(' + (y*0.12) + 'px) scale(1.04)';
+    }, {passive:true});
+  }
+
+  /* form submit (front-end demo — no data is sent) */
+  window.submitForm = function(){
+    var name = document.getElementById('fname');
+    var email = document.getElementById('femail');
+    var ok = true;
+    [name, email].forEach(function(f){
+      if(!f.value.trim()){ f.classList.add('err'); ok=false; } else { f.classList.remove('err'); }
+    });
+    if(email.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.value)){ email.classList.add('err'); ok=false; }
+    if(!ok){ name.value.trim()? email.focus() : name.focus(); return; }
+    document.getElementById('formInner').style.display='none';
+    document.getElementById('success').classList.add('show');
+  };
+  ['fname','femail'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', function(){ this.classList.remove('err'); });
+  });
+})();
+</script>
+</body>
+</html>
